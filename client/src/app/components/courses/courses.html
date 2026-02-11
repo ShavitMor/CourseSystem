@@ -1,0 +1,129 @@
+<div class="container mt-5 mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📋 חיפוש ורישום לקורסים</h2>
+    <button routerLink="/student" class="btn btn-outline-secondary">
+      חזרה לאזור האישי ⬅
+    </button>
+  </div>
+
+  @if (message()) {
+    <div class="alert shadow-sm" [ngClass]="message()?.type === 'success' ? 'alert-success' : 'alert-danger'">
+      {{ message()?.text }}
+    </div>
+  }
+
+  <div class="card shadow-sm mb-4 bg-light">
+    <div class="card-body">
+      <form (ngSubmit)="onSearch()" class="row g-3 align-items-end">
+        
+        <div class="col-md-3">
+          <label class="form-label fw-bold">מספר קורס</label>
+          <input type="text" class="form-control" name="cName" 
+                 [(ngModel)]="filterCourseNumber" placeholder="לדוגמה: CS101">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">שם קורס</label>
+          <input type="text" class="form-control" name="cName" 
+                 [(ngModel)]="filterCourseName" placeholder="הכנס שם קורס...">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">מתחיל אחרי תאריך</label>
+          <input type="date" class="form-control" name="cDate" 
+                 [(ngModel)]="filterStartDate">
+        </div>
+
+        <div class="col-md-3 d-flex gap-2">
+          <button type="submit" class="btn btn-primary w-100">
+            חפש 🔍
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="onClear()">
+            נקה
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="table-responsive">
+      <table class="table table-hover table-striped align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th role="button" (click)="setSort('courseNum')">
+              # קורס
+              <span *ngIf="sortField === 'courseNum'">{{ sortDir === 'asc' ? '⬆' : '⬇' }}</span>
+            </th>
+            <th role="button" (click)="setSort('courseName')">
+              שם הקורס
+              <span *ngIf="sortField === 'courseName'">{{ sortDir === 'asc' ? '⬆' : '⬇' }}</span>
+            </th>
+            <th role="button" (click)="setSort('academicYear')">
+              שנת לימודים
+              <span *ngIf="sortField === 'academicYear'">{{ sortDir === 'asc' ? '⬆' : '⬇' }}</span>
+            </th>
+            <th role="button" (click)="setSort('startDate')">
+              תאריך התחלה
+              <span *ngIf="sortField === 'startDate'">{{ sortDir === 'asc' ? '⬆' : '⬇' }}</span>
+            </th>
+            <th role="button" (click)="setSort('endDate')">
+              תאריך סיום
+              <span *ngIf="sortField === 'endDate'">{{ sortDir === 'asc' ? '⬆' : '⬇' }}</span>
+            </th>
+            <th>פעולות</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (course of coursesPage()?.content; track course.courseNumber) {
+            <tr>
+              <td>{{ course.courseNumber }}</td>
+              <td class="fw-bold">{{ course.name }}</td>
+              <td>{{ course.academicYear }}</td>
+              <td>{{ course.startDate | date:'dd/MM/yyyy' }}</td>
+              <td>{{ course.endDate | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <button class="btn btn-sm btn-success" 
+                        (click)="register(course)"
+                        [disabled]="isLoading()">
+                  הרשמה לקורס 
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center py-5 text-muted">
+                לא נמצאו קורסים התואמים לחיפוש שלך 😕
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (coursesPage(); as page) {
+      <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+        <span class="text-muted small">
+          מציג {{ page.content.length }} מתוך {{ page.totalElements }} תוצאות
+        </span>
+        
+        <nav>
+          <ul class="pagination mb-0">
+            <li class="page-item" [class.disabled]="page.first">
+              <button class="page-link" (click)="changePage(page.number - 1)">הקודם</button>
+            </li>
+            <li class="page-item disabled">
+              <span class="page-link text-dark">
+                עמוד {{ page.number + 1 }} מתוך {{ page.totalPages }}
+              </span>
+            </li>
+            <li class="page-item" [class.disabled]="page.last">
+              <button class="page-link" (click)="changePage(page.number + 1)">הבא</button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    }
+  </div>
+</div>

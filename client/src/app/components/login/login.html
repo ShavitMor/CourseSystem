@@ -1,0 +1,81 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      
+      <div class="card shadow p-4">
+        <h2 class="text-center mb-4">כניסה למערכת 🎓</h2>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger animate-error">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+          
+          <div class="mb-3">
+            <label class="form-label">תעודת זהות</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              [(ngModel)]="loginData.govId" 
+              (ngModelChange)="validateId()"
+              (input)="onlyNumbers($event)" 
+              name="govId"
+              placeholder="הכנס 9 ספרות"
+              required
+              minlength="9"
+              maxlength="9"
+              pattern="[0-9]*"
+              #govIdInput="ngModel">
+              
+            @if (govIdInput.invalid && (govIdInput.dirty || govIdInput.touched)) {
+              <div class="text-danger small mt-1">
+                 תעודת זהות חייבת להכיל 9 ספרות.
+              </div>
+            }
+
+            @if (idError()) {
+              <div class="text-danger small mt-1 fw-bold">
+                 {{ idError() }}
+              </div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">סיסמה</label>
+            <input 
+              type="password" 
+              class="form-control" 
+              [(ngModel)]="loginData.password" 
+              name="password"
+              required>
+          </div>
+
+          <button 
+            type="submit" 
+            class="btn btn-primary w-100 py-2 d-flex justify-content-center align-items-center gap-2"
+            [disabled]="loginForm.invalid || isLoading() || idError()">
+            
+            @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+              <span>מתחבר...</span>
+            } @else {
+              <span>התחבר</span>
+            }
+            
+          </button>
+
+        <div class="mt-4 text-center border-top pt-3">
+            <p class="mb-1 text-muted">עדיין לא רשום במערכת?</p>
+            <a routerLink="/register" class="btn btn-outline-secondary btn-sm w-50">
+              הירשם עכשיו ✍️
+            </a>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

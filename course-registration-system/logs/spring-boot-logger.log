@@ -1,0 +1,120 @@
+2026-01-21 17:09:55 INFO  [background-preinit] o.h.validator.internal.util.Version : HV000001: Hibernate Validator 9.0.1.Final
+2026-01-21 17:09:55 INFO  [main] c.s.c.CourseRegistrationSystemApplication : Starting CourseRegistrationSystemApplication using Java 19.0.2 with PID 18580 (C:\Users\shavi\Desktop\courseSystem\course-registration-system\target\classes started by shavi in C:\Users\shavi\Desktop\courseSystem\course-registration-system)
+2026-01-21 17:09:55 INFO  [main] c.s.c.CourseRegistrationSystemApplication : No active profile set, falling back to 1 default profile: "default"
+2026-01-21 17:09:57 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-21 17:09:57 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 64 ms. Found 3 JPA repository interfaces.
+2026-01-21 17:09:58 INFO  [main] o.s.boot.tomcat.TomcatWebServer : Tomcat initialized with port 8080 (http)
+2026-01-21 17:09:58 INFO  [main] o.a.coyote.http11.Http11NioProtocol : Initializing ProtocolHandler ["http-nio-8080"]
+2026-01-21 17:09:58 INFO  [main] o.a.catalina.core.StandardService : Starting service [Tomcat]
+2026-01-21 17:09:58 INFO  [main] o.a.catalina.core.StandardEngine : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-21 17:09:58 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2649 ms
+2026-01-21 17:09:58 INFO  [main] org.hibernate.orm.jpa : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-21 17:09:58 INFO  [main] org.hibernate.orm.core : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-01-21 17:09:58 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-21 17:09:59 INFO  [main] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Starting...
+2026-01-21 17:09:59 INFO  [main] com.zaxxer.hikari.pool.HikariPool : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@486dd616
+2026-01-21 17:09:59 INFO  [main] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Start completed.
+2026-01-21 17:09:59 INFO  [main] o.hibernate.orm.connections.pooling : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5433/course_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.0
+	Default catalog/schema: course_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-21 17:10:00 INFO  [main] org.hibernate.orm.core : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-21 17:10:00 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-21 17:10:01 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-21 17:10:01 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-01-21 17:10:01 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-01-21 17:10:02 INFO  [main] o.a.coyote.http11.Http11NioProtocol : Starting ProtocolHandler ["http-nio-8080"]
+2026-01-21 17:10:02 INFO  [main] o.s.boot.tomcat.TomcatWebServer : Tomcat started on port 8080 (http) with context path '/'
+2026-01-21 17:10:02 INFO  [main] c.s.c.CourseRegistrationSystemApplication : Started CourseRegistrationSystemApplication in 7.867 seconds (process running for 15.312)
+2026-01-21 17:23:23 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-21 17:23:23 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet : Initializing Servlet 'dispatcherServlet'
+2026-01-21 17:23:23 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet : Completed initialization in 2 ms
+2026-01-21 17:23:23 INFO  [http-nio-8080-exec-2] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.UserService.registerStudent()
+2026-01-21 17:23:23 INFO  [http-nio-8080-exec-2] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.UserService.registerStudent() - Time taken: 139 ms
+2026-01-21 17:23:38 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.AuthService.login()
+2026-01-21 17:23:39 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.AuthService.login() - Time taken: 204 ms
+2026-01-21 17:23:39 INFO  [http-nio-8080-exec-7] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.UserService.getUserDetails()
+2026-01-21 17:23:39 INFO  [http-nio-8080-exec-8] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.EnrollmentService.getStudentEnrollments()
+2026-01-21 17:23:39 INFO  [http-nio-8080-exec-7] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.UserService.getUserDetails() - Time taken: 3 ms
+2026-01-21 17:23:39 INFO  [http-nio-8080-exec-8] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.EnrollmentService.getStudentEnrollments() - Time taken: 40 ms
+2026-01-21 17:24:28 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.CourseService.searchCourses()
+2026-01-21 17:24:28 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.CourseService.searchCourses() - Time taken: 33 ms
+2026-01-21 17:24:28 WARN  [http-nio-8080-exec-4] o.s.d.w.c.SpringDataJackson3Configuration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+2026-01-21 17:25:44 INFO  [http-nio-8080-exec-8] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.CourseService.searchCourses()
+2026-01-21 17:25:44 INFO  [http-nio-8080-exec-8] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.CourseService.searchCourses() - Time taken: 4 ms
+2026-01-21 17:25:58 INFO  [http-nio-8080-exec-9] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.EnrollmentService.enrollStudent()
+2026-01-21 17:25:58 INFO  [http-nio-8080-exec-9] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.EnrollmentService.enrollStudent() - Time taken: 32 ms
+2026-01-21 17:26:07 INFO  [http-nio-8080-exec-2] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.EnrollmentService.enrollStudent()
+2026-01-21 17:26:07 ERROR [http-nio-8080-exec-2] c.s.c.aspect.LoggingAspect : !!! Exception in com.shavit.course_registration_system.service.EnrollmentService.enrollStudent(): Student is already enrolled in this course
+2026-01-21 17:26:57 INFO  [http-nio-8080-exec-5] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.EnrollmentService.getStudentEnrollments()
+2026-01-21 17:26:57 INFO  [http-nio-8080-exec-5] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.EnrollmentService.getStudentEnrollments() - Time taken: 8 ms
+2026-01-21 17:27:19 INFO  [http-nio-8080-exec-2] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.CourseService.searchCourses()
+2026-01-21 17:27:19 INFO  [http-nio-8080-exec-2] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.CourseService.searchCourses() - Time taken: 5 ms
+2026-01-21 17:27:29 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.CourseService.searchCourses()
+2026-01-21 17:27:29 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.CourseService.searchCourses() - Time taken: 5 ms
+2026-01-21 17:27:30 INFO  [http-nio-8080-exec-5] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.CourseService.searchCourses()
+2026-01-21 17:27:30 INFO  [http-nio-8080-exec-5] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.CourseService.searchCourses() - Time taken: 4 ms
+2026-01-21 17:38:17 INFO  [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-21 17:38:17 INFO  [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown : Graceful shutdown complete
+2026-01-21 17:38:17 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-21 17:38:17 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Shutdown initiated...
+2026-01-21 17:38:17 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Shutdown completed.
+2026-01-21 17:38:21 INFO  [background-preinit] o.h.validator.internal.util.Version : HV000001: Hibernate Validator 9.0.1.Final
+2026-01-21 17:38:21 INFO  [main] c.s.c.CourseRegistrationSystemApplication : Starting CourseRegistrationSystemApplication using Java 19.0.2 with PID 17468 (C:\Users\shavi\Desktop\courseSystem\course-registration-system\target\classes started by shavi in C:\Users\shavi\Desktop\courseSystem\course-registration-system)
+2026-01-21 17:38:21 INFO  [main] c.s.c.CourseRegistrationSystemApplication : No active profile set, falling back to 1 default profile: "default"
+2026-01-21 17:38:22 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-21 17:38:22 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 45 ms. Found 3 JPA repository interfaces.
+2026-01-21 17:38:22 INFO  [main] o.s.boot.tomcat.TomcatWebServer : Tomcat initialized with port 8080 (http)
+2026-01-21 17:38:22 INFO  [main] o.a.coyote.http11.Http11NioProtocol : Initializing ProtocolHandler ["http-nio-8080"]
+2026-01-21 17:38:22 INFO  [main] o.a.catalina.core.StandardService : Starting service [Tomcat]
+2026-01-21 17:38:22 INFO  [main] o.a.catalina.core.StandardEngine : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-21 17:38:23 INFO  [main] o.s.b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1494 ms
+2026-01-21 17:38:23 INFO  [main] org.hibernate.orm.jpa : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-21 17:38:23 INFO  [main] org.hibernate.orm.core : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-01-21 17:38:23 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-21 17:38:23 INFO  [main] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Starting...
+2026-01-21 17:38:23 INFO  [main] com.zaxxer.hikari.pool.HikariPool : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@362c48c
+2026-01-21 17:38:23 INFO  [main] com.zaxxer.hikari.HikariDataSource : HikariPool-1 - Start completed.
+2026-01-21 17:38:23 INFO  [main] o.hibernate.orm.connections.pooling : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5433/course_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.0
+	Default catalog/schema: course_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-21 17:38:24 INFO  [main] org.hibernate.orm.core : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-21 17:38:24 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-21 17:38:24 INFO  [main] o.s.d.j.r.q.QueryEnhancerFactories : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-21 17:38:25 INFO  [main] o.s.s.c.a.a.c.InitializeAuthenticationProviderBeanManagerConfigurer$InitializeAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-01-21 17:38:25 WARN  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-01-21 17:38:25 INFO  [main] o.a.coyote.http11.Http11NioProtocol : Starting ProtocolHandler ["http-nio-8080"]
+2026-01-21 17:38:26 INFO  [main] o.s.boot.tomcat.TomcatWebServer : Tomcat started on port 8080 (http) with context path '/'
+2026-01-21 17:38:26 INFO  [main] c.s.c.CourseRegistrationSystemApplication : Started CourseRegistrationSystemApplication in 5.009 seconds (process running for 5.704)
+2026-01-21 17:38:28 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-21 17:38:28 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet : Initializing Servlet 'dispatcherServlet'
+2026-01-21 17:38:28 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet : Completed initialization in 1 ms
+2026-01-21 17:38:34 INFO  [http-nio-8080-exec-5] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.EnrollmentService.getStudentEnrollments()
+2026-01-21 17:38:34 INFO  [http-nio-8080-exec-6] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.UserService.getUserDetails()
+2026-01-21 17:38:34 INFO  [http-nio-8080-exec-6] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.UserService.getUserDetails() - Time taken: 4 ms
+2026-01-21 17:38:34 INFO  [http-nio-8080-exec-5] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.EnrollmentService.getStudentEnrollments() - Time taken: 45 ms
+2026-01-21 17:50:43 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.UserService.updateStudentDetails()
+2026-01-21 17:50:43 INFO  [http-nio-8080-exec-4] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.UserService.updateStudentDetails() - Time taken: 10 ms
+2026-01-21 17:51:17 INFO  [http-nio-8080-exec-3] c.s.c.aspect.LoggingAspect : >>> Enter: com.shavit.course_registration_system.service.UserService.updateStudentDetails()
+2026-01-21 17:51:17 INFO  [http-nio-8080-exec-3] c.s.c.aspect.LoggingAspect : <<< Exit: com.shavit.course_registration_system.service.UserService.updateStudentDetails() - Time taken: 3 ms
+2026-01-21 18:07:55 INFO  [http-nio-8080-exec-7] o.s.api.AbstractOpenApiResource : Init duration for springdoc-openapi is: 340 ms

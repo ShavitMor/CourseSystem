@@ -1,0 +1,108 @@
+<div class="container mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow p-4">
+        <h2 class="text-center mb-4 text-primary">רישום סטודנט חדש 🎓</h2>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger animate-error">{{ errorMessage() }}</div>
+        }
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+          <div class="mb-3">
+            <label class="form-label">תעודת זהות</label>
+            <input type="text" class="form-control" 
+                   [(ngModel)]="registerData.govId" 
+                   (input)="onlyNumbers($event)" 
+                   name="govId" required minlength="9" maxlength="9"
+                   placeholder="9 ספרות"
+                   #govIdInput="ngModel">
+            
+            @if (govIdInput.dirty && govIdInput.errors?.['minlength']) {
+               <div class="text-danger small">חובה להזין 9 ספרות בדיוק (כרגע: {{registerData.govId.length}})</div>
+            }
+            
+            @if (govIdInput.touched && govIdInput.errors?.['required']) {
+               <div class="text-danger small">שדה חובה</div>
+            }
+
+            @if (idError()) { 
+               <div class="text-danger small fw-bold">{{ idError() }}</div> 
+            }
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">שם פרטי</label>
+              <input type="text" class="form-control" 
+                     [(ngModel)]="registerData.firstName" name="firstName"
+                     required minlength="2" pattern="[\u0590-\u05FF]+"
+                     placeholder="מינימום 2 אותיות"
+                     #fnInput="ngModel">
+              
+              @if (fnInput.dirty && fnInput.errors?.['minlength']) {
+                 <div class="text-danger small">מינימום 2 אותיות</div>
+              }
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">שם משפחה</label>
+              <input type="text" class="form-control" 
+                     [(ngModel)]="registerData.lastName" name="lastName"
+                     required minlength="2" pattern="[\u0590-\u05FF]+"
+                     placeholder="מינימום 2 אותיות"
+                     #lnInput="ngModel">
+              
+              @if (lnInput.dirty && lnInput.errors?.['minlength']) {
+                  <div class="text-danger small">מינימום 2 אותיות</div>
+              }
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">אימייל</label>
+            <input type="email" class="form-control" 
+                   [(ngModel)]="registerData.email" name="email" required email
+                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                   placeholder="student@example.com"
+                   #emailInput="ngModel">
+            
+            @if (emailInput.dirty && emailInput.invalid) {
+               <div class="text-danger small">כתובת אימייל לא תקינה</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">סיסמה</label>
+            <input type="password" class="form-control" 
+                   [(ngModel)]="registerData.password" name="password"
+                   required minlength="6" pattern="^(?=.*[A-Za-z])(?=.*\d).+$"
+                   placeholder="לפחות 6 תווים (אותיות ומספרים)"
+                   #passInput="ngModel">
+            
+            @if (passInput.dirty && passInput.invalid) {
+                <div class="text-danger small">
+                   @if (passInput.errors?.['minlength']) {
+                      • לפחות 6 תווים<br>
+                   }
+                   @if (passInput.errors?.['pattern']) {
+                      • חובה לשלב אותיות ומספרים
+                   }
+                </div>
+            }
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary py-2"
+                    [disabled]="registerForm.invalid || idError() || isLoading()">
+               @if (isLoading()) { <span>מבצע רישום...</span> } @else { <span>סיים הרשמה</span> }
+            </button>
+            <a routerLink="/login" class="btn btn-link">חזרה להתחברות</a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

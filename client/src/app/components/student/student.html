@@ -1,0 +1,156 @@
+<div class="container mt-4 mb-5">
+  
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>אזור אישי לסטודנט 🎓</h1>
+<button class="btn btn-outline-danger" (click)="logout()">התנתק</button>
+  </div>
+
+  @if (message()) {
+    <div class="alert" [ngClass]="message()?.type === 'success' ? 'alert-success' : 'alert-danger'">
+      {{ message()?.text }}
+    </div>
+  }
+
+  <div class="card shadow mb-5">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">פרטים אישיים</h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onUpdateSubmit()" #studentForm="ngForm">
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">תעודת זהות</label>
+            <input type="text" class="form-control bg-light" 
+                   [value]="studentData().govId" disabled readonly>
+          </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">אימייל</label>
+            <input type="email" class="form-control"
+                   [(ngModel)]="studentData().email"
+                   name="email"
+                   required
+                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                   email
+                   #emailInput="ngModel">
+
+            @if (emailInput.invalid && (emailInput.dirty || emailInput.touched)) {
+               <div class="text-danger small">
+                 @if (emailInput.errors?.['required']) {
+                   שדה חובה
+                 }
+                 @if (emailInput.errors?.['email']) {
+                   כתובת אימייל לא תקינה
+                 }
+               </div>
+            }
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">שם פרטי</label>
+            <input type="text" class="form-control" 
+                   [(ngModel)]="studentData().firstName" name="firstName"
+                   required minlength="2" pattern="[\u0590-\u05FF]+"
+                   placeholder="עברית בלבד" #fn="ngModel">
+            @if (fn.invalid && fn.dirty) {
+              <div class="text-danger small">חובה עברית (מינימום 2 אותיות)</div>
+            }
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">שם משפחה</label>
+            <input type="text" class="form-control" 
+                   [(ngModel)]="studentData().lastName" name="lastName"
+                   required minlength="2" pattern="[\u0590-\u05FF]+"
+                   placeholder="עברית בלבד" #ln="ngModel">
+            @if (ln.invalid && ln.dirty) {
+              <div class="text-danger small">חובה עברית (מינימום 2 אותיות)</div>
+            }
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">סיסמה חדשה (השאר ריק כדי לא לשנות)</label>
+          <input type="password" class="form-control" 
+                 [(ngModel)]="studentData().password" name="password"
+                 minlength="6" pattern="^(?=.*[A-Za-z])(?=.*\d).+$"
+                 placeholder="לפחות 6 תווים, שילוב אותיות ומספרים" #pass="ngModel">
+           @if (pass.invalid && pass.dirty) {
+              <div class="text-danger small">חובה לשלב אותיות ומספרים (מינימום 6 תווים)</div>
+           }
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary" 
+                    [disabled]="studentForm.invalid || isLoading()">
+              @if(isLoading()) { ⌛ מעדכן... } @else { 💾 עדכן נתוני סטודנט }
+            </button>
+
+            <button type="button" class="btn btn-success" routerLink="/courses">
+              רישום לקורסים ➡
+            </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow">
+    <div class="card-header bg-secondary text-white">
+      <h5 class="mb-0">הקורסים שלי</h5>
+    </div>
+    <div class="card-body">
+      
+      @if (courses().length === 0) {
+        <div class="text-center py-4 text-muted">
+          עדיין לא נרשמת לקורסים. לחץ על "רישום לקורסים" כדי להתחיל!
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>מספר קורס</th>
+                <th>שם הקורס</th>
+                <th>תאריך התחלה</th>
+                <th>תאריך סיום</th>
+                <th>ציון סופי</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (course of courses(); track course.courseNumber) {
+                <tr>
+                  <td>{{ course.courseNumber }}</td>
+                  <td>{{ course.courseName }}</td>
+                  <td>{{ course.startDate | date:'dd/MM/yyyy' }}</td>
+                  <td>{{ course.endDate | date:'dd/MM/yyyy' }}</td>
+                  <td>
+                    @if (course.grade) {
+                      <span class="badge bg-success">{{ course.grade }}</span>
+                    } @else {
+                      <span class="text-muted">-</span>
+                    }
+                  </td>
+                  <td>
+                    @if (!hasCourseStarted(course.startDate)) {
+                      <button class="btn btn-sm btn-danger" (click)="cancelCourse(course)">
+                        בטל רישום 🗑️
+                      </button>
+                    } @else {
+                      <span class="badge bg-secondary">הקורס התחיל</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+    </div>
+  </div>
+
+</div>
